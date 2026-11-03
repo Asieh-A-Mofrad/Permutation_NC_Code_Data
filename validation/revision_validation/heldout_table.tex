@@ -1,0 +1,22 @@
+\begin{table}[!htbp]
+\centering
+\caption{Held-out decoder validation: seeds 10--29, all 30 stored sequences queried once per seed. Values are mean $\pm$ seed-level SD. Amb. counts ambiguous subclusters before pruning across suffix support calls; rewinds and branches are per-query means. No timing benchmark is inferred.}
+\label{tab:decoder-comparison}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Schedule / decoder & SER & CER & Amb. & Rewinds & Branches \\
+\midrule
+Identity / winner & $0.988 \pm 0.020$ & $0.3004 \pm 0.0484$ & 23.39 & 0.00 & 0.00 \\
+Identity / cache & $0.945 \pm 0.041$ & $0.2357 \pm 0.0562$ & 57.81 & 9.42 & 0.00 \\
+Identity / explore & $0.938 \pm 0.047$ & $0.2104 \pm 0.0443$ & 86.48 & 0.00 & 21.88 \\
+Cyclic shift / winner & $0.530 \pm 0.115$ & $0.0306 \pm 0.0087$ & 4.82 & 0.00 & 0.00 \\
+Cyclic shift / cache & $0.215 \pm 0.070$ & $0.0104 \pm 0.0060$ & 5.36 & 0.95 & 0.00 \\
+Cyclic shift / explore & $0.272 \pm 0.081$ & $0.0137 \pm 0.0072$ & 6.90 & 0.00 & 3.41 \\
+Frozen searched / winner & $0.528 \pm 0.131$ & $0.0308 \pm 0.0087$ & 4.73 & 0.00 & 0.00 \\
+Frozen searched / cache & $0.232 \pm 0.084$ & $0.0108 \pm 0.0072$ & 5.18 & 0.89 & 0.00 \\
+Frozen searched / explore & $0.278 \pm 0.104$ & $0.0125 \pm 0.0091$ & 6.66 & 0.00 & 3.31 \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}

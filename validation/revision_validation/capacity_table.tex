@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\caption{Largest tested common load with mean SER at or below each threshold, on the grid $5,10,\ldots,50$ (seeds 0--9, all queries). These are descriptive grid operating points, not continuous or asymptotic capacity estimates. The banks use four times as many vertices and are not edge-matched in this table; $\geq50$ denotes right censoring.}
+\label{tab:grid-capacity}
+\begin{tabular}{lrr}
+\toprule
+Architecture & SER $\leq0.05$ & SER $\leq0.10$ \\
+\midrule
+Single identity & 10 & 10 \\
+Single cyclic & 15 & 15 \\
+4 identity & 40 & 45 \\
+2 identity + 2 cyclic & 45 & $\geq 50$ \\
+4 cyclic & $\geq 50$ & $\geq 50$ \\
+Single identity, $c_1=40$ & 15 & 20 \\
+\bottomrule
+\end{tabular}
+\end{table}

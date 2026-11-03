@@ -1,0 +1,29 @@
+\begin{table}[!htbp]
+\centering
+\caption{New exhaustive-query controls under the same per-seed single-identity edge budgets (seeds 0--9). Every selected load maximizes the stored count subject to its budget over loads 1--80. Banks allocate 1280 vertices; feedback allocates 320. Typed-edge sums equal directed-pair counts in these runs.}
+\label{tab:budget-controls}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Baseline $M$ & Architecture & Retained $M'$ & Edges & SER & CER \\
+\midrule
+10 & 4 identity & $8.4 \pm 0.5$ & $5228.0 \pm 300.5$ & $0.000 \pm 0.000$ & $0.0000 \pm 0.0000$ \\
+10 & 2 identity + 2 cyclic & $8.3 \pm 0.5$ & $5185.0 \pm 278.8$ & $0.000 \pm 0.000$ & $0.0000 \pm 0.0000$ \\
+10 & 4 cyclic & $8.3 \pm 0.5$ & $5206.1 \pm 285.7$ & $0.000 \pm 0.000$ & $0.0000 \pm 0.0000$ \\
+10 & Feedback (3+3) & $10.0 \pm 0.0$ & $5570.9 \pm 58.9$ & $0.030 \pm 0.067$ & $0.0016 \pm 0.0045$ \\
+20 & 4 identity & $15.6 \pm 0.5$ & $9454.5 \pm 303.7$ & $0.000 \pm 0.000$ & $0.0000 \pm 0.0000$ \\
+20 & 2 identity + 2 cyclic & $15.3 \pm 0.5$ & $9333.9 \pm 282.5$ & $0.000 \pm 0.000$ & $0.0000 \pm 0.0000$ \\
+20 & 4 cyclic & $15.1 \pm 0.3$ & $9286.8 \pm 197.2$ & $0.000 \pm 0.000$ & $0.0000 \pm 0.0000$ \\
+20 & Feedback (3+3) & $20.0 \pm 0.0$ & $9717.7 \pm 100.4$ & $0.555 \pm 0.109$ & $0.0748 \pm 0.0332$ \\
+30 & 4 identity & $21.0 \pm 0.0$ & $12473.1 \pm 64.7$ & $0.005 \pm 0.015$ & $0.0001 \pm 0.0003$ \\
+30 & 2 identity + 2 cyclic & $21.0 \pm 0.0$ & $12577.8 \pm 53.9$ & $0.005 \pm 0.015$ & $0.0001 \pm 0.0003$ \\
+30 & 4 cyclic & $20.8 \pm 0.4$ & $12593.7 \pm 217.9$ & $0.000 \pm 0.000$ & $0.0000 \pm 0.0000$ \\
+30 & Feedback (3+3) & $30.0 \pm 0.0$ & $12828.9 \pm 92.3$ & $0.990 \pm 0.016$ & $0.3408 \pm 0.0418$ \\
+40 & 4 identity & $25.3 \pm 0.5$ & $14822.7 \pm 223.4$ & $0.012 \pm 0.019$ & $0.0002 \pm 0.0003$ \\
+40 & 2 identity + 2 cyclic & $25.1 \pm 0.3$ & $14874.2 \pm 160.0$ & $0.012 \pm 0.019$ & $0.0002 \pm 0.0003$ \\
+40 & 4 cyclic & $25.0 \pm 0.0$ & $15004.3 \pm 57.0$ & $0.004 \pm 0.013$ & $0.0001 \pm 0.0002$ \\
+40 & Feedback (3+3) & $40.0 \pm 0.0$ & $15162.0 \pm 95.8$ & $1.000 \pm 0.000$ & $0.6184 \pm 0.0270$ \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}

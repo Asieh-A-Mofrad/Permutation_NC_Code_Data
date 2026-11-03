@@ -1,0 +1,18 @@
+\begin{table}[!htbp]
+\centering
+\caption{Original variable-prefix order sweep: 20 sampled queries per seed, seeds 0--9. Both cue length and scored suffix depend on $r$; use Table~\ref{tab:fixed-horizon} for a fixed horizon and edge counts.}
+\label{tab:legacy-order}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrr}
+\toprule
+$r$ & Identity SER & Cyclic SER & Identity CER & Cyclic CER \\
+\midrule
+3 & $1.000 \pm 0.000$ & $0.780 \pm 0.116$ & $0.5815 \pm 0.0729$ & $0.1649 \pm 0.0717$ \\
+4 & $0.935 \pm 0.067$ & $0.535 \pm 0.127$ & $0.3216 \pm 0.0649$ & $0.0319 \pm 0.0207$ \\
+5 & $0.810 \pm 0.131$ & $0.285 \pm 0.147$ & $0.1241 \pm 0.0540$ & $0.0072 \pm 0.0047$ \\
+6 & $0.535 \pm 0.155$ & $0.125 \pm 0.123$ & $0.0503 \pm 0.0305$ & $0.0026 \pm 0.0025$ \\
+7 & $0.420 \pm 0.183$ & $0.060 \pm 0.057$ & $0.0201 \pm 0.0151$ & $0.0013 \pm 0.0012$ \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}

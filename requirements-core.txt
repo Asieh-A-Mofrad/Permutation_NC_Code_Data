@@ -1,0 +1,2 @@
+# Experiment validation runtime: Python 3.12.14.
+networkx==3.2.1

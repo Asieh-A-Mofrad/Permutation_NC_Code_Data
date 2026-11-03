@@ -1,0 +1,17 @@
+\begin{table}[!htbp]
+\centering
+\caption{Historical whole-component robustness at nominal rate 0.3 and baseline load 40, twenty sampled queries per seed. Retained pattern counts and graph edge counts are identical to the corresponding load-40 rows of the main static budget tables, as verified from the aggregate exports.}
+\label{tab:static-component-cer}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrr}
+\toprule
+Memory / perturbation & Single CER & Bank CER \\
+\midrule
+Clique / mask & $0.1000 \pm 0.0507$ & $0.0083 \pm 0.0100$ \\
+Clique / zero & $0.2750 \pm 0.0330$ & $0.2658 \pm 0.0312$ \\
+Nested clique / mask & $0.1808 \pm 0.0425$ & $0.0579 \pm 0.0291$ \\
+Nested clique / zero & $0.2750 \pm 0.0330$ & $0.2621 \pm 0.0322$ \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}

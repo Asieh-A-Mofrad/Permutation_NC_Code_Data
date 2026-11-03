@@ -1,0 +1,33 @@
+\begin{table}[!htbp]
+\centering
+\caption{Component errors corresponding to the original sampled-query budget tables. The static rows score all pattern components; sequence rows score only the suffix. These retain 20 with-replacement queries per seed and are not the exhaustive-query validation.}
+\label{tab:legacy-cer}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrr}
+\toprule
+Comparison & Baseline load & Single CER & Comparison CER \\
+\midrule
+Single cyclic & 10 & $0.0009 \pm 0.0017$ & $0.0000 \pm 0.0000$ \\
+Single cyclic & 20 & $0.0503 \pm 0.0305$ & $0.0021 \pm 0.0018$ \\
+Single cyclic & 30 & $0.2784 \pm 0.0795$ & $0.0097 \pm 0.0061$ \\
+Single cyclic & 40 & $0.5856 \pm 0.0296$ & $0.0471 \pm 0.0187$ \\
+Mixed bank & 10 & $0.0009 \pm 0.0017$ & $0.0000 \pm 0.0000$ \\
+Mixed bank & 20 & $0.0503 \pm 0.0305$ & $0.0000 \pm 0.0000$ \\
+Mixed bank & 30 & $0.2784 \pm 0.0795$ & $0.0000 \pm 0.0000$ \\
+Mixed bank & 40 & $0.5856 \pm 0.0296$ & $0.0002 \pm 0.0004$ \\
+Cyclic bank & 10 & $0.0002 \pm 0.0006$ & $0.0000 \pm 0.0000$ \\
+Cyclic bank & 20 & $0.0026 \pm 0.0025$ & $0.0000 \pm 0.0000$ \\
+Cyclic bank & 30 & $0.0229 \pm 0.0106$ & $0.0000 \pm 0.0000$ \\
+Cyclic bank & 40 & $0.1516 \pm 0.0357$ & $0.0000 \pm 0.0000$ \\
+Clique bank & 10 & $0.0037 \pm 0.0054$ & $0.0000 \pm 0.0000$ \\
+Clique bank & 20 & $0.0117 \pm 0.0116$ & $0.0000 \pm 0.0000$ \\
+Clique bank & 30 & $0.0292 \pm 0.0167$ & $0.0037 \pm 0.0119$ \\
+Clique bank & 40 & $0.0488 \pm 0.0201$ & $0.0058 \pm 0.0123$ \\
+Nested-clique bank & 10 & $0.0379 \pm 0.0213$ & $0.0017 \pm 0.0022$ \\
+Nested-clique bank & 20 & $0.0808 \pm 0.0249$ & $0.0108 \pm 0.0104$ \\
+Nested-clique bank & 30 & $0.1279 \pm 0.0146$ & $0.0192 \pm 0.0132$ \\
+Nested-clique bank & 40 & $0.1550 \pm 0.0345$ & $0.0254 \pm 0.0126$ \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}

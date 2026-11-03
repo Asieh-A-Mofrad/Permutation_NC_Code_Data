@@ -1,0 +1,33 @@
+{
+  "vary": "component_mask_rate",
+  "values": [
+    0.0,
+    0.05,
+    0.1,
+    0.15,
+    0.2
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "c1": 10,
+  "c2": 4,
+  "k": 3,
+  "sequence_length": 80,
+  "retrieval_order": 6,
+  "num_sequences": 20,
+  "trials": 20,
+  "bit_flip_rate": 0.0,
+  "component_erasure_rate": 0.0,
+  "component_zero_rate": 0.0,
+  "component_mask_rate": 0.0
+}

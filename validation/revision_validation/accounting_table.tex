@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\caption{Resource accounting at common load $M=40$, all stored queries, seeds 0--9. Edges are $|E_{\rm loc}|+|E_{\rm temp}|$, equal to the union count here. $B=MLk$ and $B_s=M(L-rc_2)k$ are nominal input and suffix bits, not verified recoverable information. $P$ sums $n_m(n_m-1)$ within each module; cross-module slots are excluded. The $c_1=40$ control changes supercluster reuse and leaves half its superclusters unvisited.}
+\label{tab:resource-accounting}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Architecture & Vertices & Typed edges & SER & $B/E$ & $B_s/E$ & $B/P$ \\
+\midrule
+Single identity & 320 & $15162.0 \pm 95.8$ & $1.000 \pm 0.000$ & 0.633 & 0.443 & 0.0940 \\
+Single cyclic & 320 & $17355.8 \pm 109.0$ & $0.910 \pm 0.032$ & 0.553 & 0.387 & 0.0940 \\
+4 identity & 1280 & $22239.0 \pm 100.9$ & $0.050 \pm 0.035$ & 0.432 & 0.302 & 0.0235 \\
+2 identity + 2 cyclic & 1280 & $22667.4 \pm 86.5$ & $0.023 \pm 0.025$ & 0.424 & 0.296 & 0.0235 \\
+4 cyclic & 1280 & $23079.4 \pm 85.3$ & $0.003 \pm 0.008$ & 0.416 & 0.291 & 0.0235 \\
+Single identity, $c_1=40$ & 1280 & $19057.9 \pm 104.3$ & $0.700 \pm 0.089$ & 0.504 & 0.353 & 0.0059 \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}

@@ -1,0 +1,70 @@
+# Local OS/editor files
+.DS_Store
+*.swp
+*.swo
+
+# Python environments and caches
+.venv/
+.venv311/
+.conda/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local tooling and downloaded caches
+.cache/
+.tools/
+Library/
+vendor/
+.mplconfig/
+
+# Manuscript is maintained in the separate Overleaf repository.
+paper/
+notes_*.txt
+docs/
+notebooks/
+tools/extract_pdf_text.py
+RELEASE_CHECKLIST.md
+validation/revision_validation/verification.json
+experiments/run_llm_poc.py
+experiments/plot_decoder_comparison.py
+experiments/plot_schedule_theory.py
+experiments/update_schedule_summary.py
+*.egg-info/
+build/
+dist/
+reruns/
+
+# Track reported studies, not exploratory runs or duplicate older versions.
+experiments/results/*
+!experiments/results/paper_multiseed_10seeds/
+!experiments/results/paper_multiseed_low_load_10seeds/
+!experiments/results/paper_fixed_budget_under_10seeds/
+!experiments/results/paper_fixed_budget_hyper_mixed_cue_controls_10seeds/
+!experiments/results/paper_fixed_budget_hyper_perm_only_10seeds/
+!experiments/results/paper_fixed_budget_clique_modular_er0p3_controls_10seeds/
+!experiments/results/paper_fixed_budget_nested_clique_modular_er0p3_controls_10seeds/
+!experiments/results/paper_fixed_budget_clique_modular_mask_component_er0p3_controls_10seeds/
+!experiments/results/paper_fixed_budget_clique_modular_zero_component_er0p3_controls_10seeds/
+!experiments/results/paper_fixed_budget_nested_clique_modular_mask_component_er0p3_controls_10seeds/
+!experiments/results/paper_fixed_budget_nested_clique_modular_zero_component_er0p3_controls_10seeds/
+!experiments/results/paper_noisy_cue_10seeds/
+!experiments/results/permutation_ablation_main30_10seeds/
+!experiments/results/schedule_decoder_comparison_10seeds/
+experiments/text_sources/
+
+# Project archive/old material
+archive/
+
+# Credentials and local editor configuration.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+.vscode/
+.idea/

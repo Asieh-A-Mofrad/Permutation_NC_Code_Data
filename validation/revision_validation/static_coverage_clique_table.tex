@@ -1,0 +1,25 @@
+\begin{table}[!htbp]
+\centering
+\caption{All-query clique robustness check under the original per-seed edge budgets, seeds 0--9. Every retained pattern is queried once with one independently generated cue perturbation, at nominal probability 0.3 per bit or component as indicated. Full coverage is not an expectation over every possible erasure mask. PER scores the whole pattern.}
+\label{tab:coverage-clique}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Baseline $M$ & Condition & Single PER & Bank PER & Single CER & Bank CER \\
+\midrule
+10 & Bit mask & $0.020 \pm 0.042$ & $0.000 \pm 0.000$ & $0.0017 \pm 0.0035$ & $0.0000 \pm 0.0000$ \\
+10 & Component mask & $0.100 \pm 0.082$ & $0.000 \pm 0.000$ & $0.0150 \pm 0.0183$ & $0.0000 \pm 0.0000$ \\
+10 & Component zero & $0.990 \pm 0.032$ & $0.989 \pm 0.035$ & $0.2642 \pm 0.0403$ & $0.2582 \pm 0.0370$ \\
+20 & Bit mask & $0.075 \pm 0.079$ & $0.000 \pm 0.000$ & $0.0071 \pm 0.0071$ & $0.0000 \pm 0.0000$ \\
+20 & Component mask & $0.175 \pm 0.082$ & $0.006 \pm 0.018$ & $0.0262 \pm 0.0200$ & $0.0005 \pm 0.0015$ \\
+20 & Component zero & $0.980 \pm 0.026$ & $0.977 \pm 0.030$ & $0.2600 \pm 0.0254$ & $0.2577 \pm 0.0271$ \\
+30 & Bit mask & $0.183 \pm 0.085$ & $0.008 \pm 0.017$ & $0.0239 \pm 0.0162$ & $0.0040 \pm 0.0086$ \\
+30 & Component mask & $0.307 \pm 0.100$ & $0.020 \pm 0.039$ & $0.0531 \pm 0.0221$ & $0.0017 \pm 0.0032$ \\
+30 & Component zero & $0.973 \pm 0.038$ & $0.980 \pm 0.028$ & $0.2503 \pm 0.0296$ & $0.2508 \pm 0.0298$ \\
+40 & Bit mask & $0.290 \pm 0.094$ & $0.013 \pm 0.023$ & $0.0437 \pm 0.0187$ & $0.0056 \pm 0.0119$ \\
+40 & Component mask & $0.473 \pm 0.064$ & $0.042 \pm 0.034$ & $0.0877 \pm 0.0230$ & $0.0093 \pm 0.0121$ \\
+40 & Component zero & $0.973 \pm 0.040$ & $0.971 \pm 0.035$ & $0.2521 \pm 0.0261$ & $0.2497 \pm 0.0283$ \\
+\bottomrule
+\end{tabular}
+\par}
+\end{table}
