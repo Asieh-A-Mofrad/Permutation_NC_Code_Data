@@ -62,5 +62,5 @@ of the mixed bank's gain.
 ## Rights and Contact
 
 Correspondence: Asieh.Mofrad@uib.no.
-Code licensing and data reuse terms have not yet been specified.
-Repository access alone does not grant an open-source license.
+Code is distributed under the [MIT License](LICENSE).
+No separate data license is declared.
