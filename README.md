@@ -27,8 +27,6 @@ its numerical figures and tables.
 - `REPRODUCIBILITY.md`: protocols, data map, and rerun commands.
 - `CITATION.cff`, `LICENSE`, and `LICENSE-DATA.md`: citation and reuse terms.
 
-Older three-seed runs, exploratory studies, smoke tests, environments, personal
-notes, and old manuscript copies are excluded from the versioned package.
 All reported inputs are synthetic; no participant or third-party text datasets
 are included. Inputs are regenerated from recorded seeds and settings. CSVs
 record per-seed measurements, not every retrieved sequence. Timing fields are
