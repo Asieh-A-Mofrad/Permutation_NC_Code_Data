@@ -39,6 +39,13 @@ The decoder random stream is reset by seed and query index. Perturbation streams
 are separately fixed by the same pair. Uniform message generation rejects
 duplicate sequence cue prefixes or duplicate complete static patterns.
 
+The sampled-query development bank assigns identity/cyclic/identity/cyclic to
+modules 0/1/2/3. Exhaustive-query controls assign identity/identity/cyclic/cyclic.
+Round-robin sharding and remaining router ties depend on module index, so these
+are not identical finite-seed graphs. The fixed-horizon controls score thirteen
+suffix steps, compared with fourteen in the standard r=6 sequence study.
+Sequence-bank cues are exact prefixes; noisy sequence-bank routing was not tested.
+
 ## Statistics and Resources
 
 `summary.json` includes aggregate means/seed SDs and descriptive paired percentile
@@ -89,10 +96,13 @@ checkout. The summary regenerates manuscript table fragments from completed
 CSVs; it refuses partial experiment outputs. The cached historical static export
 allows later table regeneration without recopying those aggregate files.
 
-Figure regeneration uses the separate manuscript repository and additionally
-needs Matplotlib 3.9.4, NumPy 2.0.2, and Arial.
-In that repository, run `figures/editable/generate_result_figures.py`, then
-`figures/editable/generate_validation_figures.py`; the latter owns the new
-held-out decoder plot. Conceptual figures retain their own shared PNG/SVG/Draw.io
-generator. Compile `nested_permutation_paper.tex` with its local bibliography
-style and table fragments present.
+Figure regeneration is self-contained in this repository and additionally
+needs Matplotlib 3.9.4, NumPy 2.0.2, and Arial (or a font substitution).
+Run the three generators listed in `figures/editable/README.md`; the validation
+generator owns the held-out decoder plot. Generated images are not new data.
+The manuscript and conceptual schematics are maintained separately.
+
+Static zero-imputation measurements are retained in the archive. Their redundant
+displayed rows are replaced by analytical CER=0.2625 and PER=0.97410927 because
+all static symbols are clamped. Regenerating table layouts does not change the
+archived measurements or `summary.json` statistics.

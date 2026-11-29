@@ -1,25 +1,29 @@
-\begin{table}[!htbp]
-\centering
-\caption{All-query clique robustness check under the original per-seed edge budgets, seeds 0--9. Every retained pattern is queried once with one independently generated cue perturbation, at nominal probability 0.3 per bit or component as indicated. Full coverage is not an expectation over every possible erasure mask. PER scores the whole pattern.}
-\label{tab:coverage-clique}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrrrr}
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.09\linewidth}>{\raggedright\arraybackslash}p{0.20\linewidth}rrrr@{}}
+\caption{Exhaustive-query clique masking under the development per-seed edge budgets, seeds 0--9. Each retained pattern receives one independently generated perturbation at probability 0.3 per bit or component. Full query coverage does not average every mask. PER scores the whole pattern. Static zero imputation returns the clamped cue, with graph-independent analytical CER $0.2625$ and PER $0.9741$; empirical outputs remain archived. Stacked entries show the mean above $\pm$ SD.}
+\label{tab:coverage-clique}\\
 \toprule
-Baseline $M$ & Condition & Single PER & Bank PER & Single CER & Bank CER \\
+$M$ & Condition & \begin{tabular}[t]{@{}r@{}}Single\\PER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Bank\\PER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Single\\CER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Bank\\CER\end{tabular} \\
 \midrule
-10 & Bit mask & $0.020 \pm 0.042$ & $0.000 \pm 0.000$ & $0.0017 \pm 0.0035$ & $0.0000 \pm 0.0000$ \\
-10 & Component mask & $0.100 \pm 0.082$ & $0.000 \pm 0.000$ & $0.0150 \pm 0.0183$ & $0.0000 \pm 0.0000$ \\
-10 & Component zero & $0.990 \pm 0.032$ & $0.989 \pm 0.035$ & $0.2642 \pm 0.0403$ & $0.2582 \pm 0.0370$ \\
-20 & Bit mask & $0.075 \pm 0.079$ & $0.000 \pm 0.000$ & $0.0071 \pm 0.0071$ & $0.0000 \pm 0.0000$ \\
-20 & Component mask & $0.175 \pm 0.082$ & $0.006 \pm 0.018$ & $0.0262 \pm 0.0200$ & $0.0005 \pm 0.0015$ \\
-20 & Component zero & $0.980 \pm 0.026$ & $0.977 \pm 0.030$ & $0.2600 \pm 0.0254$ & $0.2577 \pm 0.0271$ \\
-30 & Bit mask & $0.183 \pm 0.085$ & $0.008 \pm 0.017$ & $0.0239 \pm 0.0162$ & $0.0040 \pm 0.0086$ \\
-30 & Component mask & $0.307 \pm 0.100$ & $0.020 \pm 0.039$ & $0.0531 \pm 0.0221$ & $0.0017 \pm 0.0032$ \\
-30 & Component zero & $0.973 \pm 0.038$ & $0.980 \pm 0.028$ & $0.2503 \pm 0.0296$ & $0.2508 \pm 0.0298$ \\
-40 & Bit mask & $0.290 \pm 0.094$ & $0.013 \pm 0.023$ & $0.0437 \pm 0.0187$ & $0.0056 \pm 0.0119$ \\
-40 & Component mask & $0.473 \pm 0.064$ & $0.042 \pm 0.034$ & $0.0877 \pm 0.0230$ & $0.0093 \pm 0.0121$ \\
-40 & Component zero & $0.973 \pm 0.040$ & $0.971 \pm 0.035$ & $0.2521 \pm 0.0261$ & $0.2497 \pm 0.0283$ \\
+\endfirsthead
+\multicolumn{6}{l}{Table~\thetable\ continued}\\
+\toprule
+$M$ & Condition & \begin{tabular}[t]{@{}r@{}}Single\\PER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Bank\\PER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Single\\CER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Bank\\CER\end{tabular} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{6}{r}{Continued on next page}\\
+\endfoot
 \bottomrule
-\end{tabular}
-\par}
-\end{table}
+\endlastfoot
+10 & Bit mask & \begin{tabular}[t]{@{}r@{}}$0.020$\\$\pm 0.042$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.000$\\$\pm 0.000$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0017$\\$\pm 0.0035$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0000$\\$\pm 0.0000$\end{tabular} \\
+10 & Component mask & \begin{tabular}[t]{@{}r@{}}$0.100$\\$\pm 0.082$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.000$\\$\pm 0.000$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0150$\\$\pm 0.0183$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0000$\\$\pm 0.0000$\end{tabular} \\
+20 & Bit mask & \begin{tabular}[t]{@{}r@{}}$0.075$\\$\pm 0.079$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.000$\\$\pm 0.000$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0071$\\$\pm 0.0071$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0000$\\$\pm 0.0000$\end{tabular} \\
+20 & Component mask & \begin{tabular}[t]{@{}r@{}}$0.175$\\$\pm 0.082$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.006$\\$\pm 0.018$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0262$\\$\pm 0.0200$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0005$\\$\pm 0.0015$\end{tabular} \\
+30 & Bit mask & \begin{tabular}[t]{@{}r@{}}$0.183$\\$\pm 0.085$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.008$\\$\pm 0.017$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0239$\\$\pm 0.0162$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0040$\\$\pm 0.0086$\end{tabular} \\
+30 & Component mask & \begin{tabular}[t]{@{}r@{}}$0.307$\\$\pm 0.100$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.020$\\$\pm 0.039$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0531$\\$\pm 0.0221$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0017$\\$\pm 0.0032$\end{tabular} \\
+40 & Bit mask & \begin{tabular}[t]{@{}r@{}}$0.290$\\$\pm 0.094$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.013$\\$\pm 0.023$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0437$\\$\pm 0.0187$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0056$\\$\pm 0.0119$\end{tabular} \\
+40 & Component mask & \begin{tabular}[t]{@{}r@{}}$0.473$\\$\pm 0.064$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.042$\\$\pm 0.034$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0877$\\$\pm 0.0230$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0093$\\$\pm 0.0121$\end{tabular} \\
+\end{longtable}
+\endgroup

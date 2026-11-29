@@ -1,12 +1,22 @@
-\begin{table}[!htbp]
-\centering
-\caption{Component errors corresponding to the original sampled-query budget tables. The static rows score all pattern components; sequence rows score only the suffix. These retain 20 with-replacement queries per seed and are not the exhaustive-query validation.}
-\label{tab:legacy-cer}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrr}
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.35\linewidth}rrr@{}}
+\caption{Component errors for sampled-query development budget comparisons, twenty with-replacement queries per seed. Static rows score all pattern components; sequence rows score only the suffix. Baseline is single identity for single-cyclic and mixed-bank rows, single cyclic for cyclic-bank rows, and the corresponding single static model otherwise.}
+\label{tab:legacy-cer}\\
 \toprule
-Comparison & Baseline load & Single CER & Comparison CER \\
+Comparison & \begin{tabular}[t]{@{}r@{}}Baseline\\load\end{tabular} & \begin{tabular}[t]{@{}r@{}}Baseline\\CER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Comparison\\CER\end{tabular} \\
 \midrule
+\endfirsthead
+\multicolumn{4}{l}{Table~\thetable\ continued}\\
+\toprule
+Comparison & \begin{tabular}[t]{@{}r@{}}Baseline\\load\end{tabular} & \begin{tabular}[t]{@{}r@{}}Baseline\\CER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Comparison\\CER\end{tabular} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{4}{r}{Continued on next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
 Single cyclic & 10 & $0.0009 \pm 0.0017$ & $0.0000 \pm 0.0000$ \\
 Single cyclic & 20 & $0.0503 \pm 0.0305$ & $0.0021 \pm 0.0018$ \\
 Single cyclic & 30 & $0.2784 \pm 0.0795$ & $0.0097 \pm 0.0061$ \\
@@ -27,7 +37,5 @@ Nested-clique bank & 10 & $0.0379 \pm 0.0213$ & $0.0017 \pm 0.0022$ \\
 Nested-clique bank & 20 & $0.0808 \pm 0.0249$ & $0.0108 \pm 0.0104$ \\
 Nested-clique bank & 30 & $0.1279 \pm 0.0146$ & $0.0192 \pm 0.0132$ \\
 Nested-clique bank & 40 & $0.1550 \pm 0.0345$ & $0.0254 \pm 0.0126$ \\
-\bottomrule
-\end{tabular}
-\par}
-\end{table}
+\end{longtable}
+\endgroup

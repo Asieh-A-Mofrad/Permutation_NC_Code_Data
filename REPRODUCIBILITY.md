@@ -30,13 +30,23 @@ settings and per-seed outputs. Sweep settings are inside per-point
 | permutation_ablation_main30_10seeds | Development schedules and diagnostics |
 | schedule_decoder_comparison_10seeds | Historical decoder comparison |
 
-Historical studies use seeds 0--9, 20 stored-query trials sampled with
-replacement; the ambiguity diagnostic uses 12 stored-sequence probes. New
-all-query and held-out studies are separate, not silent replacements.
+Sampled-query development studies use seeds 0--9 and twenty stored-query trials
+with replacement; the ambiguity diagnostic uses twelve stored-sequence probes.
+Exhaustive-query controls and held-out studies use separately reproducible
+per-query random streams. They are distinct protocols, not identical repeated
+measurements. Fixed-horizon controls additionally score thirteen suffix steps,
+instead of fourteen at lookback six in the other sequence experiments.
 See `validation/revision_validation/README.md` for their full protocols.
 The frozen development-selected rule is 0123 -> 2031; held-out seeds are 10--29.
 
-## Revision Reruns
+The sampled-query mixed-bank runner assigns identity/cyclic/identity/cyclic to
+modules 0/1/2/3, respectively; exhaustive-query controls assign
+identity/identity/cyclic/cyclic. Sharding is round-robin by module index and
+remaining router ties use that order. These are the actual evaluated assignments,
+not equivalent finite-seed graphs. Sequence-bank experiments use exact prefixes;
+single-module masking results do not validate noisy sequence-bank routing.
+
+## Exhaustive-Query Reruns
 
 From the repository root in the pinned core environment:
 
@@ -80,12 +90,29 @@ preferred check of the corrected decoder.
 
 ## Manuscript and Figures
 
-The separate paper repository contains `review/check_manuscript.py` and
-`figures/editable/` generators. Figure generation uses Matplotlib 3.9.4,
-NumPy 2.0.2, and Arial; fallback fonts can change layout. Compile with Tectonic.
-The paper includes matching table fragments and data exports. Validation
-runners in this repository are self-contained and do not require the manuscript
-checkout.
+The numerical generators are included here and use only the archived inputs in
+`validation/`. After installing `requirements-plots.txt`, run:
+
+```sh
+python figures/editable/generate_result_figures.py
+python figures/editable/generate_schedule_figures.py
+python figures/editable/generate_validation_figures.py
+```
+
+They use Matplotlib 3.9.4, NumPy 2.0.2, and Arial; fallback fonts can change
+typography. PDF and PNG outputs are placed in `figures/`, with editable SVGs
+beside the generators. Figure exports are ignored by Git. Conceptual schematics
+and the LaTeX manuscript are maintained separately.
+
+The matched-fraction noise plot uses exhaustive-query results at the same
+q=0--0.20 fractions across all three conditions. Budget plots show retained
+load M' as well as the reference load M. Static zero-imputation measurements
+remain archived, but their redundant manuscript rows are replaced by analytical
+CER=0.2625 and PER=0.97410927 because every static symbol is clamped.
+
+The summarizer now renders the journal's unscaled multipage table fragments;
+this changes layout and selected displayed rows, not raw measurements or summary
+statistics. Validation runners are self-contained and need no manuscript checkout.
 
 ## Integrity and Limits
 
@@ -94,6 +121,7 @@ itself. Verify using `python tools/artifact_manifest.py verify`. This checks
 integrity, not scientific correctness or GitHub visibility. Ignored environments,
 caches, notes, and drafts are not hashed. Git supplies source commit IDs.
 
-No controlled benchmark environment, container image, full historical lock file,
-or public DOI is claimed. Archive a reviewed release, with both paper and code
-commit IDs and agreed reuse terms, before submission.
+No controlled benchmark environment, container image, or full historical lock
+file is claimed. Software uses MIT; synthetic result data use CC BY 4.0 as
+specified in `LICENSE-DATA.md`. Cite the frozen release rather than an evolving
+default branch. A DOI should be added only after its archival record exists.

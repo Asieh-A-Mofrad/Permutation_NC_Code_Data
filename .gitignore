@@ -37,6 +37,11 @@ build/
 dist/
 reruns/
 
+# Numerical figure exports are regenerated from the versioned data and scripts.
+figures/*.png
+figures/*.pdf
+figures/editable/*.svg
+
 # Track reported studies, not exploratory runs or duplicate older versions.
 experiments/results/*
 !experiments/results/paper_multiseed_10seeds/

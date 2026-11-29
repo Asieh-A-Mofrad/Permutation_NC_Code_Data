@@ -5,11 +5,13 @@ Implementation and synthetic experiment outputs accompanying
 by Asieh Abolpour Mofrad and Samaneh Abolpour Mofrad.
 
 The package contains the model implementation, experiment configurations,
-per-seed measurements, and validation tools. No archival DOI has been assigned.
+per-seed measurements, validation tools, and numerical figure/table generators.
+Version 0.1.0 is prepared for the first archival release. No archival DOI has
+been assigned yet; cite the version actually used through `CITATION.cff`.
 
-The separate manuscript repository is
-[Permutation_NC_Paper](https://github.com/Asieh-A-Mofrad/Permutation_NC_Paper).
-It contains the LaTeX source, bibliography, and editable figure sources.
+The manuscript source and conceptual schematics are maintained separately for
+author collaboration. They are not required to run this package or regenerate
+its numerical figures and tables.
 
 ## Contents
 
@@ -20,7 +22,10 @@ It contains the LaTeX source, bibliography, and editable figure sources.
 - `experiments/results/`: fourteen reported ten-seed study directories, including
   configurations, per-seed measurements, and aggregates.
 - `validation/`: validation runners, tests, development exports, and per-seed data.
+- `figures/editable/`: numerical plot generators; generated PDF/PNG/SVG files
+  are local outputs rather than additional measurements.
 - `REPRODUCIBILITY.md`: protocols, data map, and rerun commands.
+- `CITATION.cff`, `LICENSE`, and `LICENSE-DATA.md`: citation and reuse terms.
 
 Older three-seed runs, exploratory studies, smoke tests, environments, personal
 notes, and old manuscript copies are excluded from the versioned package.
@@ -41,6 +46,8 @@ source .venv/bin/activate
 python -m pip install -r requirements-core.txt
 PYTHONPATH=src python -m unittest discover -s tests -v
 python validation/test_revision_validation.py -v
+python validation/test_journal_tables.py -v
+python validation/test_analysis_invariants.py -v
 python validation/run_revision_validation.py checks
 python tools/check_public_package.py
 python tools/artifact_manifest.py verify
@@ -62,5 +69,7 @@ of the mixed bank's gain.
 ## Rights and Contact
 
 Correspondence: Asieh.Mofrad@uib.no.
-Code is distributed under the [MIT License](LICENSE).
-No separate data license is declared.
+Software and accompanying documentation are distributed under the
+[MIT License](LICENSE). Synthetic result data and generated table exports use
+[CC BY 4.0](LICENSE-DATA.md). The citation metadata names both authors; no ORCID
+or unpublished paper DOI has been inferred.

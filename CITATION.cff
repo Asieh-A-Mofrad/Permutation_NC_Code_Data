@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "Please cite the version of this software and data used in your work."
+type: software
+title: "Permutation NC: Code and Data"
+version: 0.1.0
+authors:
+  - family-names: "Abolpour Mofrad"
+    given-names: "Asieh"
+    affiliation: "Department of Informatics, University of Bergen, Norway"
+  - family-names: "Abolpour Mofrad"
+    given-names: "Samaneh"
+    affiliation: "Department of Earth Science and Engineering, Imperial College London, United Kingdom"
+repository-code: "https://github.com/Asieh-A-Mofrad/Permutation_NC_Code_Data"
+url: "https://github.com/Asieh-A-Mofrad/Permutation_NC_Code_Data"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  Implementation, synthetic experiment outputs, and numerical figure/table
+  generators accompanying Cue-Routed Modular Nested Clique-Tournament Memories
+  with Permutation Schedules. Experiments measure associative recall of stored
+  synthetic sequences and patterns, not downstream generalization. The package
+  includes sampled-query development results, exhaustive-query controls, and
+  independent held-out schedule/decoder validation. Software and documentation
+  use the MIT license; synthetic result data use CC BY 4.0, as specified in
+  LICENSE-DATA.md. No participant data are included.
+keywords:
+  - associative memory
+  - sparse graphs
+  - sequence recall
+  - permutation schedules
+  - modular memory
+  - reproducibility

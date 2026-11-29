@@ -1,17 +1,25 @@
-\begin{table}[!htbp]
-\centering
-\caption{Prefix reconstruction under component masking. All-cue CER scores all 24 prefix components; masked-only CER scores only components masked in that seed. Values average seed-level conditional rates over seeds 0--9, all stored queries visited once.}
-\label{tab:prefix-mask}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrrr}
+\begingroup
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.27\linewidth}rrrr@{}}
+\caption{Prefix reconstruction under component masking. All-cue CER scores all 24 prefix components; masked-only CER scores only components masked in that seed. Values average seed-level conditional rates over seeds 0--9, all stored queries visited once. Stacked entries show the mean above $\pm$ SD.}
+\label{tab:prefix-mask}\\
 \toprule
-$q$ & Identity all-cue CER & Cyclic all-cue CER & Identity masked-only CER & Cyclic masked-only CER \\
+$q$ & \begin{tabular}[t]{@{}r@{}}Identity\\all-cue\\CER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Cyclic\\all-cue\\CER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Identity\\masked-only\\CER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Cyclic\\masked-only\\CER\end{tabular} \\
 \midrule
-0.05 & $0.0079 \pm 0.0049$ & $0.0054 \pm 0.0037$ & $0.1450 \pm 0.0811$ & $0.0980 \pm 0.0562$ \\
-0.10 & $0.0127 \pm 0.0036$ & $0.0092 \pm 0.0045$ & $0.1260 \pm 0.0342$ & $0.0910 \pm 0.0443$ \\
-0.15 & $0.0285 \pm 0.0088$ & $0.0181 \pm 0.0055$ & $0.1868 \pm 0.0537$ & $0.1191 \pm 0.0355$ \\
-0.20 & $0.0465 \pm 0.0139$ & $0.0331 \pm 0.0106$ & $0.2320 \pm 0.0628$ & $0.1654 \pm 0.0476$ \\
+\endfirsthead
+\multicolumn{5}{l}{Table~\thetable\ continued}\\
+\toprule
+$q$ & \begin{tabular}[t]{@{}r@{}}Identity\\all-cue\\CER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Cyclic\\all-cue\\CER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Identity\\masked-only\\CER\end{tabular} & \begin{tabular}[t]{@{}r@{}}Cyclic\\masked-only\\CER\end{tabular} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{Continued on next page}\\
+\endfoot
 \bottomrule
-\end{tabular}
-\par}
-\end{table}
+\endlastfoot
+0.05 & \begin{tabular}[t]{@{}r@{}}$0.0079$\\$\pm 0.0049$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0054$\\$\pm 0.0037$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.1450$\\$\pm 0.0811$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0980$\\$\pm 0.0562$\end{tabular} \\
+0.10 & \begin{tabular}[t]{@{}r@{}}$0.0127$\\$\pm 0.0036$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0092$\\$\pm 0.0045$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.1260$\\$\pm 0.0342$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0910$\\$\pm 0.0443$\end{tabular} \\
+0.15 & \begin{tabular}[t]{@{}r@{}}$0.0285$\\$\pm 0.0088$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0181$\\$\pm 0.0055$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.1868$\\$\pm 0.0537$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.1191$\\$\pm 0.0355$\end{tabular} \\
+0.20 & \begin{tabular}[t]{@{}r@{}}$0.0465$\\$\pm 0.0139$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.0331$\\$\pm 0.0106$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.2320$\\$\pm 0.0628$\end{tabular} & \begin{tabular}[t]{@{}r@{}}$0.1654$\\$\pm 0.0476$\end{tabular} \\
+\end{longtable}
+\endgroup

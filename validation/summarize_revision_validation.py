@@ -7,6 +7,8 @@ import math
 from pathlib import Path
 import random
 import statistics as st
+from journal_tables import render as render_journal_table
+from journal_tables import deduplicate_noiseless_rows
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "revision_validation"
@@ -72,12 +74,7 @@ def cell(row,key,digits=3):
 
 
 def table(filename,caption,label,columns,lines):
-    content = "\n".join(["\\begin{table}[!htbp]","\\centering",f"\\caption{{{caption}}}",f"\\label{{{label}}}",
-        "\\resizebox{\\linewidth}{!}{%", "\\begin{tabular}{"+"l"+"r"*(len(columns)-1)+"}","\\toprule",
-        " & ".join(columns)+r" \\","\\midrule",*[" & ".join(line)+r" \\" for line in lines],
-        "\\bottomrule","\\end{tabular}","\\par}","\\end{table}",""])
-    if filename=="capacity_table.tex":
-        content=content.replace("\\resizebox{\\linewidth}{!}{%\n","").replace("\\par}\n","")
+    content = render_journal_table(caption,label,columns,lines)
     (OUT / filename).write_text(content)
 
 
@@ -134,7 +131,7 @@ def main():
         resource=resource,budgets=budgets,supplement=supplement,capacity=capacity,static_coverage=static_coverage)
     (OUT/"summary.json").write_text(json.dumps(summary,indent=2)+"\n")
     names={"identity":"Identity","cyclic":"Cyclic shift","selected":"Frozen searched"}
-    table("heldout_table.tex","Held-out decoder validation: seeds 10--29, all 30 stored sequences queried once per seed. Values are mean $\\pm$ seed-level SD. Amb. counts ambiguous subclusters before pruning across suffix support calls; rewinds and branches are per-query means. No timing benchmark is inferred.","tab:decoder-comparison",
+    table("heldout_table.tex","Held-out decoder validation: seeds 10--29, all 30 stored sequences queried once per seed. Amb. is the mean cumulative count of pre-pruning ambiguous subcluster instances across executed suffix evaluations, including cache rewinds and explore lookahead branches; it can exceed the 56 subclusters in one forward pass. Rewinds and branches are per-query means, not timing benchmarks.","tab:decoder-comparison",
         ["Schedule / decoder","SER","CER","Amb.","Rewinds","Branches"],
         [[names[f]+" / "+d,cell(r,"ser"),cell(r,"cer",4),f"{r['ambiguous_sets_mean']:.2f}",f"{r['rewinds_mean']:.2f}",f"{r['lookahead_branches_mean']:.2f}"] for f in ["identity","cyclic","selected"] for d in ["winner","cache","explore"] for r in decoder if r["family"]==f and r["decoder"]==d])
     order=[r for r in supplement if r["study"]=="fixed_horizon"]
@@ -148,14 +145,14 @@ def main():
     for load in [10,20,30,40]:
         for family in labels:
             row=next(r for r in budgets if r["family"]==family and int(r["baseline_load"])==load)
-            lines.append([str(load),labels[family],cell(row,"load",1),cell(row,"edges",1),cell(row,"ser"),cell(row,"cer",4)])
-    table("budget_controls_table.tex","New exhaustive-query controls under the same per-seed single-identity edge budgets (seeds 0--9). Every selected load maximizes the stored count subject to its budget over loads 1--80. Banks allocate 1280 vertices; feedback allocates 320. Typed-edge sums equal directed-pair counts in these runs.","tab:budget-controls",["Baseline $M$","Architecture","Retained $M'$","Edges","SER","CER"],lines)
+            lines.append([str(load),labels[family],cell(row,"load",1),cell(row,"edges",1),cell(row,"ser",4),cell(row,"cer",4)])
+    table("budget_controls_table.tex","Exhaustive-query controls under the same per-seed single-identity edge budgets (seeds 0--9). Every selected load maximizes the stored count subject to its budget over loads 1--80. Banks allocate 1280 vertices; feedback allocates 320. Typed-edge sums equal directed-pair counts. Mixed modules use (identity, identity, cyclic, cyclic), unlike the alternating sampled-query bank.","tab:budget-controls",["Baseline $M$","Architecture","Retained $M'$","Edges","SER","CER"],lines)
     lines=[]
-    for kind,label in [("bit_flip","Bit flips"),("zero","Zero fill"),("mask","Masking")]:
+    for kind,label in [("bit_flip","Bit flips"),("zero","Zero imputation"),("mask","Masking")]:
         for q in [0,0.05,0.1,0.15,0.2]:
             pair={r["family"]:r for r in supplement if r["study"]==kind and abs(float(r["effective_rate"])-q)<1e-9}
             lines.append([label,f"{q:.2f}",cell(pair["identity"],"ser"),cell(pair["cyclic"],"ser"),cell(pair["identity"],"cer",4),cell(pair["cyclic"],"cer",4)])
-    table("matched_noise_table.tex","Matched expected changed/masked component fractions $q$, with all 20 stored queries per seed and seeds 0--9. Bit-flip probability is $1-(1-q)^{1/3}$; zero-fill probability is $q/(1-1/8)$; mask probability is $q$. Prefix reconstruction is reported separately in Table~\\ref{tab:prefix-mask}. Equal fractions do not equate corruption and missing-information severity.","tab:matched-noise",["Condition","$q$","Identity SER","Cyclic SER","Identity CER","Cyclic CER"],lines)
+    table("matched_noise_table.tex","Matched expected changed/masked fractions $q$, all 20 stored queries per seed, seeds 0--9. Bit-flip probability is $1-(1-q)^{1/3}$; zero-imputation probability is $q/(1-1/8)$; mask probability is $q$. The common zero-rate row is shown once. Baselines differ from sampled-query Table~\\ref{tab:load} and fixed-horizon Table~\\ref{tab:fixed-horizon} for the protocol reasons in Section~\\ref{sec:protocol}. Prefix reconstruction is in Table~\\ref{tab:prefix-mask}; equal fractions do not equate corruption and missing-information severity.","tab:matched-noise",["Condition","$q$","Identity SER","Cyclic SER","Identity CER","Cyclic CER"],deduplicate_noiseless_rows(lines))
     lines=[]
     for q in [0.05,0.1,0.15,0.2]:
         pair={r["family"]:r for r in supplement if r["study"]=="mask" and abs(float(r["effective_rate"])-q)<1e-9}
@@ -165,8 +162,8 @@ def main():
     lines=[]
     for family,label in labels_all.items():
         row=next(r for r in resource if r["family"]==family and int(r["load"])==40)
-        lines.append([label,str(int(row["nodes_mean"])),cell(row,"typed_edges",1),cell(row,"ser"),f"{row['bits_per_edge_mean']:.3f}",f"{row['suffix_bits_per_edge_mean']:.3f}",f"{row['bits_per_potential_pair_mean']:.4f}"])
-    table("accounting_table.tex","Resource accounting at common load $M=40$, all stored queries, seeds 0--9. Edges are $|E_{\\rm loc}|+|E_{\\rm temp}|$, equal to the union count here. $B=MLk$ and $B_s=M(L-rc_2)k$ are nominal input and suffix bits, not verified recoverable information. $P$ sums $n_m(n_m-1)$ within each module; cross-module slots are excluded. The $c_1=40$ control changes supercluster reuse and leaves half its superclusters unvisited.","tab:resource-accounting",["Architecture","Vertices","Typed edges","SER","$B/E$","$B_s/E$","$B/P$"],lines)
+        lines.append([label,str(int(row["nodes_mean"])),cell(row,"typed_edges",1),cell(row,"ser",4),f"{row['bits_per_edge_mean']:.3f}",f"{row['suffix_bits_per_edge_mean']:.3f}",f"{row['bits_per_potential_pair_mean']:.4f}"])
+    table("accounting_table.tex","Resource accounting at common load $M=40$, all stored queries, seeds 0--9. Edges are $|E_{\\rm loc}|+|E_{\\rm temp}|$, equal to the union count. $B=MLk$ and $B_s=M(L-rc_2)k$ are nominal input and suffix bits. $P=\\sum_m n_m(n_m-1)$ is an unconstrained all-pairs denominator, not the structurally admissible channel count. It includes unvisited vertices but excludes cross-module pairs. The $c_1=40$ control changes reuse, leaves half its superclusters unvisited, and increases $P$ roughly sixteen-fold. For protocol differences from Table~\\ref{tab:load}, see Section~\\ref{sec:protocol}.","tab:resource-accounting",["Architecture","Vertices","Typed edges","SER","$B/E$","$B_s/E$","$B/P$"],lines)
     lines=[]
     for family,label in labels_all.items():
         entries=[r for r in capacity if r["family"]==family]
@@ -180,29 +177,30 @@ def main():
     for dataset,label,main,xkey in [("budget","Single cyclic","permutation","baseline_sequences"),("mixed","Mixed bank","hyper","baseline_sequences"),("permutation_bank","Cyclic bank","hyper","baseline_sequences"),("clique","Clique bank","modular","baseline_patterns"),("nested_clique","Nested-clique bank","modular","baseline_patterns")]:
         for row in map(convert,legacy[dataset]["rows"]):
             lines.append([label,row[xkey],cell(row,"baseline_cer",4),cell(row,main+"_cer",4)])
-    table("legacy_cer_table.tex","Component errors corresponding to the original sampled-query budget tables. The static rows score all pattern components; sequence rows score only the suffix. These retain 20 with-replacement queries per seed and are not the exhaustive-query validation.","tab:legacy-cer",["Comparison","Baseline load","Single CER","Comparison CER"],lines)
+    table("legacy_cer_table.tex","Component errors for sampled-query development budget comparisons, twenty with-replacement queries per seed. Static rows score all pattern components; sequence rows score only the suffix. Baseline is single identity for single-cyclic and mixed-bank rows, single cyclic for cyclic-bank rows, and the corresponding single static model otherwise.","tab:legacy-cer",["Comparison","Baseline load","Baseline CER","Comparison CER"],lines)
     lines=[]
     for row in map(convert,legacy["order"]["rows"]):
         lines.append([row["retrieval_order"],cell(row,"baseline_ser"),cell(row,"permutation_ser"),cell(row,"baseline_cer",4),cell(row,"permutation_cer",4)])
-    table("legacy_order_table.tex","Original variable-prefix order sweep: 20 sampled queries per seed, seeds 0--9. Both cue length and scored suffix depend on $r$; use Table~\\ref{tab:fixed-horizon} for a fixed horizon and edge counts.","tab:legacy-order",["$r$","Identity SER","Cyclic SER","Identity CER","Cyclic CER"],lines)
+    table("legacy_order_table.tex","Sampled-query variable-prefix order sweep: 20 queries per seed, seeds 0--9. Prefix length is $r$ and scored suffix length $T-r=20-r$; use Table~\\ref{tab:fixed-horizon} for exhaustive queries at a fixed horizon.","tab:legacy-order",["$r$","Identity SER","Cyclic SER","Identity CER","Cyclic CER"],lines)
     lines=[]
-    for dataset,label in [("bit_flip","Bit flips"),("zero","Zero fill"),("mask","Masking")]:
+    for dataset,label in [("bit_flip","Bit flips"),("zero","Zero imputation"),("mask","Masking")]:
         for row in map(convert,legacy[dataset]["rows"]):
             key=next(k for k in ["value","noise_rate","perturbation_rate","bit_flip_rate","component_zero_rate","component_mask_rate","component_erasure_rate"] if k in row)
             lines.append([label,f"{float(row[key]):.2f}",cell(row,"baseline_cer",4),cell(row,"permutation_cer",4)])
-    table("legacy_noise_cer_table.tex","CER values for the original nominal-rate noisy-cue table (20 with-replacement queries, seeds 0--9). Different perturbation types do not have matched changed-component fractions here.","tab:legacy-noise-cer",["Condition","Nominal $p$","Identity CER","Cyclic CER"],lines)
+    table("legacy_noise_cer_table.tex","CER for the nominal-rate development table (20 with-replacement queries, seeds 0--9). Changed-component fractions differ by condition. The identical zero-rate baseline is shown once.","tab:legacy-noise-cer",["Condition","Nominal $p$","Identity CER","Cyclic CER"],deduplicate_noiseless_rows(lines))
     controls=[]
     for dataset,label,load,main in [("mixed","Mixed bank",20,"hyper"),("mixed","Mixed bank",40,"hyper"),("permutation_bank","Cyclic bank",40,"hyper"),("clique","Clique bank",40,"modular"),("nested_clique","Nested-clique bank",30,"modular"),("nested_clique","Nested-clique bank",40,"modular")]:
         row=convert(next(r for r in legacy[dataset]["rows"] if int(r.get("baseline_sequences",r.get("baseline_patterns")))==load))
         controls.append([label+", load "+str(load),*[cell(row,key) for key in [main+"_ser","random_ser","best_single_ser","oracle_ser"]]])
-    table("legacy_controls_table.tex","Original selector controls, mean $\\pm$ seed-level SD. Sequence rows use SER; static rows use pattern error rate (PER). Nested-clique load 30 illustrates an intermediate regime; load 40 is also shown. Each bank uses its original reference budget, so the cyclic-bank budget differs from the mixed-bank budget.","tab:modular-controls",["Setting","Cue-routed bank","Random module","Best fixed (post hoc)","Oracle module"],controls)
+    table("legacy_controls_table.tex","Sampled-query selector controls, mean $\\pm$ seed-level SD. Sequence rows use SER; static rows use PER. Nested-clique load 30 illustrates an intermediate regime; load 40 is also shown. The cyclic-bank reference is single cyclic, whereas the mixed-bank reference is single identity.","tab:modular-controls",["Setting","Cue-routed bank","Random module","Best fixed (post hoc)","Oracle module"],controls)
     cached=OUT/"static_component_controls.json"
     if not cached.exists():
         exports=[]
         for kind in ["clique","nested_clique"]:
             for unit in ["mask","zero"]:
                 folder=f"paper_fixed_budget_{kind}_modular_{unit}_component_er0p3_controls_10seeds"
-                source=ROOT.parent/"experiments/results"/folder/"aggregate_summary.csv"
+                code = ROOT.parent if (ROOT.parent/"src/nested_permutation_repo").is_dir() else ROOT.parent.parent/"nested_permutation_repo"
+                source=code/"experiments/results"/folder/"aggregate_summary.csv"
                 row=next(r for r in csv.DictReader(source.open()) if r["baseline_patterns"]=="40")
                 exports.append(dict(kind=kind,unit=unit,source=folder,**row))
         cached.write_text(json.dumps(exports,indent=2)+"\n")
@@ -212,15 +210,16 @@ def main():
         reference=convert(next(r for r in legacy[raw["kind"]]["rows"] if r["baseline_patterns"]=="40"))
         for key in ["matched_modular_patterns_mean","baseline_edges_mean","modular_edges_mean"]:
             assert row[key]==reference[key]
-        lines.append([( "Nested clique" if raw["kind"]=="nested_clique" else "Clique")+" / "+raw["unit"],cell(row,"baseline_cer",4),cell(row,"modular_cer",4)])
-    table("static_component_cer_table.tex","Historical whole-component robustness at nominal rate 0.3 and baseline load 40, twenty sampled queries per seed. Retained pattern counts and graph edge counts are identical to the corresponding load-40 rows of the main static budget tables, as verified from the aggregate exports.","tab:static-component-cer",["Memory / perturbation","Single CER","Bank CER"],lines)
+        if raw["unit"] == "mask":
+            lines.append([( "Nested clique" if raw["kind"]=="nested_clique" else "Clique")+" / mask",cell(row,"baseline_cer",4),cell(row,"modular_cer",4)])
+    table("static_component_cer_table.tex","Sampled-query whole-component masking at rate 0.3 and baseline load 40, twenty queries per seed. Pattern and edge counts match the corresponding main static budget rows. Decoder-inactive zero imputation has analytical CER $0.2625$ and PER $0.9741$; repeated Monte Carlo rows are omitted, with raw outputs retained in the archive.","tab:static-component-cer",["Memory / perturbation","Single CER","Bank CER"],lines)
     for kind,label in [("clique","clique"),("nested_clique","nested-clique")]:
         lines=[]
         for load in [10,20,30,40]:
-            for mode,name in [("bit_mask","Bit mask"),("component_mask","Component mask"),("component_zero","Component zero")]:
+            for mode,name in [("bit_mask","Bit mask"),("component_mask","Component mask")]:
                 row=next(r for r in static_coverage if r["kind"]==kind and r["mode"]==mode and int(r["baseline_load"])==load)
                 lines.append([str(load),name,cell(row,"single_per"),cell(row,"bank_per"),cell(row,"single_cer",4),cell(row,"bank_cer",4)])
-        table("static_coverage_"+kind+"_table.tex","All-query "+label+" robustness check under the original per-seed edge budgets, seeds 0--9. Every retained pattern is queried once with one independently generated cue perturbation, at nominal probability 0.3 per bit or component as indicated. Full coverage is not an expectation over every possible erasure mask. PER scores the whole pattern.","tab:coverage-"+kind,["Baseline $M$","Condition","Single PER","Bank PER","Single CER","Bank CER"],lines)
+        table("static_coverage_"+kind+"_table.tex","Exhaustive-query "+label+" masking under the development per-seed edge budgets, seeds 0--9. Each retained pattern receives one independently generated perturbation at probability 0.3 per bit or component. Full query coverage does not average every mask. PER scores the whole pattern. Static zero imputation returns the clamped cue, with graph-independent analytical CER $0.2625$ and PER $0.9741$; empirical outputs remain archived.","tab:coverage-"+kind,["Baseline $M$","Condition","Single PER","Bank PER","Single CER","Bank CER"],lines)
     print(json.dumps({"decoder_comparisons":len(decoder),"heldout_rules":len(rules),"paired_comparisons":len(common_diffs)+len(differences),"diagnostic_correlations":correlations},indent=2))
 
 
