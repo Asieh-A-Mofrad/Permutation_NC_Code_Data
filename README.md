@@ -6,12 +6,6 @@ by Asieh Abolpour Mofrad and Samaneh Abolpour Mofrad.
 
 The package contains the model implementation, experiment configurations,
 per-seed measurements, validation tools, and numerical figure/table generators.
-Version 0.1.0 is prepared for the first archival release. No archival DOI has
-been assigned yet; cite the version actually used through `CITATION.cff`.
-
-The manuscript source and conceptual schematics are maintained separately for
-author collaboration. They are not required to run this package or regenerate
-its numerical figures and tables.
 
 ## Contents
 
