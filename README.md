@@ -18,7 +18,7 @@ its numerical figures and tables.
 - `src/nested_permutation_repo/`: models, data generation, evaluation, memory
   banks, and structural diagnostics.
 - `tests/`: regression tests for typed edges, masking, and explore fallback.
-- `experiments/`: original experiment entry points.
+- `experiments/`: experiment entry points.
 - `experiments/results/`: fourteen reported ten-seed study directories, including
   configurations, per-seed measurements, and aggregates.
 - `validation/`: validation runners, tests, development exports, and per-seed data.
@@ -34,9 +34,9 @@ uncontrolled observations, not benchmarks.
 
 ## Environment and Checks
 
-Validation used Python 3.12.14 and NetworkX 3.2.1. The full historical environment
-was not frozen at execution time. These pins record direct replay dependencies,
-not a claim of identical historical system environments.
+Validation uses Python 3.12.14 and NetworkX 3.2.1. The pinned dependencies
+support replay of the experiments; they are not a complete system-environment
+lock file or a guarantee of identical timing across machines.
 
 ```sh
 python3.12 -m venv .venv
@@ -52,7 +52,7 @@ python tools/artifact_manifest.py verify
 ```
 
 The validation runner automatically locates this repository's `src/`.
-Plotting and original experiment runners additionally require
+Plotting and experiment runners additionally require
 `python -m pip install -r requirements-plots.txt`. An editable package install is
 optional: `python -m pip install --no-deps -e .`.
 
@@ -69,5 +69,4 @@ of the mixed bank's gain.
 Correspondence: Asieh.Mofrad@uib.no.
 Software and accompanying documentation are distributed under the
 [MIT License](LICENSE). Synthetic result data and generated table exports use
-[CC BY 4.0](LICENSE-DATA.md). The citation metadata names both authors; no ORCID
-or unpublished paper DOI has been inferred.
+[CC BY 4.0](LICENSE-DATA.md). Citation metadata are provided in `CITATION.cff`.

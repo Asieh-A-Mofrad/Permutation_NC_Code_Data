@@ -9,7 +9,7 @@
 - Numerical figure and journal-table generators using the archived measurements.
 - Explicit development/validation protocols and mixed-bank module ordering.
 - Static zero-imputation controls reported analytically in manuscript tables;
-  their original measured outputs remain archived.
+  measured outputs are also included.
 - Citation metadata, MIT software licensing, CC BY 4.0 synthetic-data licensing,
   and a SHA-256 integrity manifest.
 

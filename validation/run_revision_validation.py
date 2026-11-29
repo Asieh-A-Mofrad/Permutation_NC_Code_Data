@@ -278,7 +278,7 @@ def supplement():
 
 def proxies():
     handle, writer = output("multiblock_proxies", ["blocks", "code", "max_occupancy", "jlag", "jlag_admissible", "jdup", "jscer"])
-    # Exhaustive three-block S3^3 family (216 rules), and the original S4^2.
+    # Exhaustive three-block S3^3 (216 rules) and two-block S4^2 families.
     for blocks,c2 in [(2,4),(3,3)]:
         c = NestedModelConfig(10,c2,3,10*blocks*c2,6)
         for perms in itertools.product(itertools.permutations(range(c2)), repeat=blocks):

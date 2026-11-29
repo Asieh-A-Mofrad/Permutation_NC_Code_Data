@@ -15,8 +15,8 @@ settings and per-seed outputs. Sweep settings are inside per-point
 
 | Directory | Manuscript use |
 | --- | --- |
-| paper_multiseed_10seeds | Historical common-load recall |
-| paper_multiseed_low_load_10seeds | Historical variable-prefix order |
+| paper_multiseed_10seeds | Sampled-query common-load recall |
+| paper_multiseed_low_load_10seeds | Sampled-query variable-prefix order |
 | paper_fixed_budget_under_10seeds | Identity versus cyclic edge budget |
 | paper_fixed_budget_hyper_mixed_cue_controls_10seeds | Mixed-bank controls |
 | paper_fixed_budget_hyper_perm_only_10seeds | Cyclic-only bank controls |
@@ -28,7 +28,7 @@ settings and per-seed outputs. Sweep settings are inside per-point
 | paper_fixed_budget_nested_clique_modular_zero_component_er0p3_controls_10seeds | Nested component zero fill |
 | paper_noisy_cue_10seeds | Sequence bit flips, zero fill, and masking |
 | permutation_ablation_main30_10seeds | Development schedules and diagnostics |
-| schedule_decoder_comparison_10seeds | Historical decoder comparison |
+| schedule_decoder_comparison_10seeds | Sampled-query decoder comparison |
 
 Sampled-query development studies use seeds 0--9 and twenty stored-query trials
 with replacement; the ambiguity diagnostic uses twelve stored-sequence probes.
@@ -63,7 +63,7 @@ Outputs default to `reruns/revision_validation/`, separate from the archived
 data. Supply `--output-dir` to use another location. Held-out enumeration is
 substantially more expensive than the checks. Each phase replaces its own CSV:
 use a new directory when preserving prior reruns.
-Static validation also reads the original per-seed static budget files shipped
+Static validation also reads the per-seed static budget files shipped
 here. Random ties and one noise realization per query remain part of the protocol.
 
 To regenerate checked table fragments and statistics from the archived data:
@@ -71,9 +71,9 @@ To regenerate checked table fragments and statistics from the archived data:
 `validation/revision_validation/`, not `reruns/`. Run the manifest verifier
 before and after; review changed files rather than silently accepting them.
 
-## Original Experiments
+## Sampled-Query Experiments
 
-Each original runner has `--help`; use its stored configuration above and direct
+Each experiment runner has `--help`; use its stored configuration above and direct
 new outputs into `reruns/`. Examples in the plotting environment:
 
 ```sh
@@ -84,9 +84,9 @@ python experiments/run_permutation_ablation.py --num-sequences 30 --trials 20 --
 Other runners: `run_fixed_budget_comparison.py`,
 `run_fixed_budget_hyper_memory.py`, `run_fixed_budget_clique_modular.py`,
 `run_noisy_cue_experiment.py`, and `run_schedule_decoder_comparison.py`.
-The explore implementation includes the complete-assignment fallback fix.
-Historical measurements are preserved; the revised held-out study is the
-preferred check of the corrected decoder.
+Explore decoding uses a complete-assignment fallback when clique resolution
+leaves candidates unresolved. The independent held-out study evaluates the
+decoder on seeds 10--29.
 
 ## Manuscript and Figures
 
@@ -110,18 +110,18 @@ load M' as well as the reference load M. Static zero-imputation measurements
 remain archived, but their redundant manuscript rows are replaced by analytical
 CER=0.2625 and PER=0.97410927 because every static symbol is clamped.
 
-The summarizer now renders the journal's unscaled multipage table fragments;
-this changes layout and selected displayed rows, not raw measurements or summary
-statistics. Validation runners are self-contained and need no manuscript checkout.
+The summarizer renders unscaled multipage table fragments from the archived
+measurements and summary statistics. Validation runners are self-contained and
+need no manuscript checkout.
 
 ## Integrity and Limits
 
 `ARTIFACT_MANIFEST.json` records SHA-256 digests of tracked package files except
 itself. Verify using `python tools/artifact_manifest.py verify`. This checks
-integrity, not scientific correctness or GitHub visibility. Ignored environments,
-caches, notes, and drafts are not hashed. Git supplies source commit IDs.
+integrity, not scientific correctness or GitHub visibility. Only versioned
+package files are hashed. Git supplies source commit IDs.
 
-No controlled benchmark environment, container image, or full historical lock
+No controlled benchmark environment, container image, or complete system lock
 file is claimed. Software uses MIT; synthetic result data use CC BY 4.0 as
 specified in `LICENSE-DATA.md`. Cite the frozen release rather than an evolving
 default branch. A DOI should be added only after its archival record exists.

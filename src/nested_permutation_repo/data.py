@@ -64,9 +64,8 @@ def perturb_cue(
 ) -> list[int]:
     """Apply bit flips and zero-imputed component corruption to a binary cue.
 
-    ``component_erasure_rate`` is kept as the historical parameter name for
-    existing experiment configs. In this sequence-memory interface, corrupted
-    components are encoded as all-zero bits rather than as masked unknowns.
+    ``component_erasure_rate`` specifies the probability of replacing a
+    component with all-zero bits, not masking it as unknown.
     """
 
     if not 0.0 <= bit_flip_rate <= 1.0:

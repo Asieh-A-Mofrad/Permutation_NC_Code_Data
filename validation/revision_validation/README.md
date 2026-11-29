@@ -1,8 +1,8 @@
 # Supplementary Validation
 
-These are completed synthetic validation outputs, not a new schedule search.
-The original development data are retained in `../study_aggregates.json`
-and `../schedule_summary.csv`. All new queries visit every stored sequence or
+These are synthetic validation outputs for prespecified schedules.
+The sampled-query development data are in `../study_aggregates.json`
+and `../schedule_summary.csv`. Exhaustive queries visit every stored sequence or
 pattern once. A stochastic decoder still has random ties, and a noisy cue uses
 one perturbation realization per stored query; full coverage is not an exact
 expectation over decoder randomness or every possible noise mask.
@@ -26,13 +26,13 @@ expectation over decoder randomness or every possible noise mask.
 - `supplement.csv`: seeds 0--9, M=20. Fixed-horizon orders 3--7 share a seven-step
   exact prefix and score t=7,...,19. Matched perturbations use expected changed
   or masked fraction q=0,0.05,...,0.20, with probabilities transformed per type.
-- `static_coverage.csv`: clique and nested-clique memories, all original baseline
+- `static_coverage.csv`: clique and nested-clique memories, all baseline
   loads 10,20,30,40, seeds 0--9, bit masking, component masking, and component zero
   fill at nominal probability 0.3. All retained patterns are queried once; bank
-  loads come from the original per-seed edge-budget search.
+  loads come from the per-seed edge-budget search.
 - `multiblock_proxies.csv`: deterministic enumeration of S4^2 and S3^3. The
   three-block study is a proxy check, not empirical recall data.
-- `static_component_controls.json`: checked exports supporting the historical
+- `static_component_controls.json`: checked exports supporting the sampled-query
   component-corruption CER table and equality of static budget counts.
 
 The decoder random stream is reset by seed and query index. Perturbation streams
@@ -91,10 +91,10 @@ python validation/summarize_revision_validation.py
 python validation/test_revision_validation.py -v
 ```
 
-The static phase also reads the original per-seed budget files in the code
+The static phase also reads the per-seed budget files in the code
 checkout. The summary regenerates manuscript table fragments from completed
-CSVs; it refuses partial experiment outputs. The cached historical static export
-allows later table regeneration without recopying those aggregate files.
+CSVs; it refuses partial experiment outputs. The cached static export supports
+table regeneration without recopying aggregate files.
 
 Figure regeneration is self-contained in this repository and additionally
 needs Matplotlib 3.9.4, NumPy 2.0.2, and Arial (or a font substitution).

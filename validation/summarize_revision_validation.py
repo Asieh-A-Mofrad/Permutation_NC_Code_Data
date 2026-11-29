@@ -170,7 +170,7 @@ def main():
         vals=[next(r for r in entries if r["epsilon"]==e) for e in [0.05,0.1]]
         lines.append([label,*[(r"$\geq 50$" if v["right_censored"] else str(v["largest_tested_load"])) for v in vals]])
     table("capacity_table.tex","Largest tested common load with mean SER at or below each threshold, on the grid $5,10,\\ldots,50$ (seeds 0--9, all queries). These are descriptive grid operating points, not continuous or asymptotic capacity estimates. The banks use four times as many vertices and are not edge-matched in this table; $\\geq50$ denotes right censoring.","tab:grid-capacity",["Architecture","SER $\\leq0.05$","SER $\\leq0.10$"],lines)
-    # Complete numerical CER support for the historical sampled-query tables.
+    # Component-error summaries for the sampled-query tables.
     legacy=json.loads((ROOT/"study_aggregates.json").read_text())
     convert=lambda row:{key:float(value) if key.endswith(("_mean","_std")) else value for key,value in row.items()}
     lines=[]

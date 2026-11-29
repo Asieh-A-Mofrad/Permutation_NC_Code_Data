@@ -64,7 +64,7 @@ def parse_args() -> argparse.Namespace:
         "--component-erasure-rate",
         type=float,
         default=0.0,
-        help="Historical name: probability that a cue component is replaced by all-zero bits.",
+        help="Probability that a cue component is replaced by all-zero bits (not masked).",
     )
     parser.add_argument(
         "--component-zero-rate",
