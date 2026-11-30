@@ -124,4 +124,6 @@ package files are hashed. Git supplies source commit IDs.
 No controlled benchmark environment, container image, or complete system lock
 file is claimed. Software uses MIT; synthetic result data use CC BY 4.0 as
 specified in `LICENSE-DATA.md`. Cite the frozen release rather than an evolving
-default branch. A DOI should be added only after its archival record exists.
+default branch. Release `v0.1.0`, source commit
+`eebf4a35fde25cdd4887e60a811e4b1ad043a2f5`, is archived at
+[DOI: 10.5281/zenodo.24665517](https://doi.org/10.5281/zenodo.24665517).

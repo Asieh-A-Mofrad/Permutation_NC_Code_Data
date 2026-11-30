@@ -58,9 +58,15 @@ improvements over identity, but not superiority of the frozen searched schedule
 over cyclic shift. Homogeneous controls show that sharding accounts for much
 of the mixed bank's gain.
 
+## Citation
+
+Code and data release `v0.1.0` is archived on
+[Zenodo (DOI: 10.5281/zenodo.24665517)](https://doi.org/10.5281/zenodo.24665517).
+Citation metadata, including both authors' ORCID iDs, are in `CITATION.cff`.
+
 ## Rights and Contact
 
 Correspondence: Asieh.Mofrad@uib.no.
 Software and accompanying documentation are distributed under the
 [MIT License](LICENSE). Synthetic result data and generated table exports use
-[CC BY 4.0](LICENSE-DATA.md). Citation metadata are provided in `CITATION.cff`.
+[CC BY 4.0](LICENSE-DATA.md).
